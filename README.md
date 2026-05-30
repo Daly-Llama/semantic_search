@@ -19,8 +19,7 @@ The project also includes an **explanation layer** that surfaces shared keywords
 ```
 semantic_search/
 ├── data/
-│   └── incidents/                 # Synthetic incident JSON files (3,796 incidents)
-│   # NOTE: data/articles/ and data/article_embeddings.jsonl are excluded
+│   # NOTE: articles/, incidents/, and article_embeddings.jsonl are excluded
 │   # from this repository. See "Preparing Your Data" below.
 └── src/
     ├── article_embedder.py        # Converts KCS articles to embeddings
@@ -49,13 +48,13 @@ python -m spacy download en_core_web_sm
 
 ## Preparing Your Data
 
-This repository does not include knowledge article data. You have two options:
+This repository does not include knowledge article or incident data. You have two options:
 
 **Option 1 — Use your own KCS knowledge base**
 
-Place your knowledge article JSON files in `data/articles/`. Each file should follow the KCS article structure with `metadata` and `body` fields. If your articles use different field names, update the extraction logic in `article_embedder.py` to match your schema before proceeding.
+Place your knowledge article JSON files in `data/articles/` and your incident JSON files in `data/incidents`. Each article file should follow the KCS article structure with `metadata` and `body` fields. If your articles use different field names, update the extraction logic in `article_embedder.py` to match your schema before proceeding.
 
-**Option 2 — Scrape the USD knowledge base (for testing/reference purposes)**
+**Option 2 — Run the web scraping and synthetic incident generation processes of my Link Validator model**
 
 The scraper used to build the original dataset is part of the companion [Link Validator](https://github.com/Daly-Llama/link_validator/tree/master) project. Refer to that repository for instructions. Note that the University of South Dakota knowledge base content is their intellectual property and should not be republished.
 
@@ -161,9 +160,3 @@ An MRR of **0.94** indicates the correct article is ranked first in the vast maj
 Embeddings are generated using [`all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) from the `sentence-transformers` library — chosen for its speed, small footprint (runs locally without internet access), and strong performance on semantic similarity tasks.
 
 ---
-
-## Author
-
-**Dallin Nielson**  
-M.S. Data Science — Bellevue University  
-[LinkedIn](#) · [GitHub](#)
