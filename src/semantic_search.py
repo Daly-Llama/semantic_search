@@ -119,9 +119,9 @@ def live_search(incident_text, top_k=TOP_K_NUM):
 
 def main():
 
-    description = input("Short Description: " )
-    short_description = input("Detailed Description: ")
-    incident_text = f'{description}\n\n{short_description}'
+    short_description = input("Short Description: " )
+    description = input("Detailed Description: ")
+    incident_text = f'{short_description}\n\n{description}'
 
     results = live_search(incident_text)
     transformer = load_sentence_transformer()
