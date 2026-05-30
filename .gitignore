@@ -1,0 +1,56 @@
+# ----------------------------
+# Data - excluded for licensing reasons
+# The knowledge article JSON files and embeddings are derived from the
+# University of South Dakota Knowledge Base and may not be republished.
+# ----------------------------
+data/articles/
+data/article_embeddings.jsonl
+
+# ----------------------------
+# Data - excluded to prevent duplication
+# The incident data can be obtained from the Link Validator model
+# ----------------------------
+data/incidents/
+
+# ----------------------------
+# Personal scratch notes
+# ----------------------------
+notes/
+
+# ----------------------------
+# Python virtual environment
+# ----------------------------
+.venv/
+venv/
+env/
+
+# ----------------------------
+# Python cache and build artifacts
+# ----------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ----------------------------
+# IDE and editor files
+# ----------------------------
+.idea/
+.vscode/
+*.iml
+
+# ----------------------------
+# OS-generated files
+# ----------------------------
+.DS_Store
+Thumbs.db
+
+# ----------------------------
+# Environment variable files
+# ----------------------------
+.env
+.env.*
